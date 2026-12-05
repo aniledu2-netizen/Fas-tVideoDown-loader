@@ -25,7 +25,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project ZIP
-        run: unzip -o FastVideoDownloader-GitHub-APK-Build.zip -d .
+        run: unzip -o FastVideoDownloader-GitHub-APK-Build(1).zip -d .
 
       - name: Build APK
         run: |
