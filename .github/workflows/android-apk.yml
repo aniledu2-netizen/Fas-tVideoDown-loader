@@ -1,4 +1,4 @@
-name: Build Android APK
+ name: Build Android APK
 
 on:
   workflow_dispatch:
@@ -25,16 +25,17 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract project ZIP
+        run: unzip -o FastVideoDownloader-GitHub-APK-Build.zip -d .
+
       - name: Build APK
         run: |
-          if [ -d "FastVideoDownloader" ]; then
-            cd FastVideoDownloader
-          fi
+          cd FastVideoDownloader
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Fast-Video-Downloader-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          path: FastVideoDownloader/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
