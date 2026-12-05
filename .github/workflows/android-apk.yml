@@ -1,6 +1,6 @@
- name: Build Android APK
+name: Build Android APK
 
-on:
+"on":
   workflow_dispatch:
   push:
     branches:
@@ -9,7 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
